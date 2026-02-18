@@ -6,7 +6,6 @@ import { config } from 'dotenv';
 config();
 
 export default defineConfig({
-  earlyAccess: true,
   schema: path.join(__dirname, 'prisma', 'schema.prisma'),
   
   // Required for prisma db push and migrate
