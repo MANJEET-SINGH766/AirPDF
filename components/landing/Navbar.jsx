@@ -9,9 +9,11 @@
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { Button } from '@/components/ui/button';
+import useSmoothScroll from '@/hooks/useSmoothScroll';
 
 export default function Navbar() {
   const { data: session } = useSession();
+  const scrollTo = useSmoothScroll();
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
@@ -41,24 +43,24 @@ export default function Navbar() {
 
           {/* Navigation Links */}
           <div className="hidden md:flex items-center gap-8">
-            <Link
-              href="#features"
+            <button
+              onClick={() => scrollTo('features')}
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
               Features
-            </Link>
-            <Link
-              href="#how-it-works"
+            </button>
+            <button
+              onClick={() => scrollTo('how-it-works')}
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
               How it Works
-            </Link>
-            <Link
-              href="#pricing"
+            </button>
+            <button
+              onClick={() => scrollTo('pricing')}
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
               Pricing
-            </Link>
+            </button>
           </div>
 
           {/* Auth Buttons */}
