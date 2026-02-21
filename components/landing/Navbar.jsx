@@ -10,10 +10,13 @@ import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { Button } from '@/components/ui/button';
 import useSmoothScroll from '@/hooks/useSmoothScroll';
+import { useRouter } from 'next/navigation';
 
 export default function Navbar() {
   const { data: session } = useSession();
   const scrollTo = useSmoothScroll();
+  const router = useRouter();
+  
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
@@ -65,26 +68,11 @@ export default function Navbar() {
 
           {/* Auth Buttons */}
           <div className="flex items-center gap-3">
-            {session ? (
-              <Link href={session.user?.role === 'SHOPKEEPER' ? '/dashboard' : '/orders'}>
-                <Button variant="default" className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700">
-                  Dashboard
-                </Button>
-              </Link>
-            ) : (
-              <>
-                <Link href="/login">
-                  <Button variant="ghost" className="text-muted-foreground">
-                    Log in
-                  </Button>
-                </Link>
-                <Link href="/login">
-                  <Button className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700">
+            
+                  <Button onClick={()=>router.push('/select')} className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700">
                     Get Started
                   </Button>
-                </Link>
-              </>
-            )}
+               
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ import { useSearchParams } from 'next/navigation';
 
 export default function LoginPage() {
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get('callbackUrl') || '/';
+  const callbackUrl = searchParams.get('callbackUrl') || '/cute';
   const error = searchParams.get('error');
 
   const handleGoogleSignIn = () => {
