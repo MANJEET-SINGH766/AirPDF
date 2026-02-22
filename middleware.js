@@ -6,20 +6,27 @@
  */
 
 import { NextResponse } from 'next/server';
+import { getToken } from "next-auth/jwt";
 
-export function middleware(request) {
+export async function middleware(request) {
   const { pathname } = request.nextUrl;
-  
+  const token = await getToken({
+    req: request,
+    secret: process.env.AUTH_SECRET,
+  });
+
+  const role = token?.role;
+
   // Check for NextAuth session cookie
   const hasSession = request.cookies.has('authjs.session-token') ||
-                     request.cookies.has('__Secure-authjs.session-token');
-  
+    request.cookies.has('__Secure-authjs.session-token');
+
   // Public routes
   const publicPaths = ['/', '/login', '/register', '/unauthorized'];
   if (publicPaths.includes(pathname) || pathname.startsWith('/api')) {
     return NextResponse.next();
   }
-  
+
   // Static files - skip
   if (
     pathname.startsWith('/_next') ||
@@ -28,18 +35,30 @@ export function middleware(request) {
   ) {
     return NextResponse.next();
   }
-  
+
   // Protected routes - require session cookie
   const protectedPaths = ['/upload', '/orders', '/dashboard', '/shop'];
   const isProtected = protectedPaths.some(p => pathname.startsWith(p));
-  
+
   if (isProtected && !hasSession) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';
     url.searchParams.set('callbackUrl', pathname);
     return NextResponse.redirect(url);
   }
-  
+  if (
+    pathname.startsWith('/dashboard/shopkeeper') &&
+    role !== 'SHOPKEEPER'
+  ) {
+    return NextResponse.redirect(new URL('/unauthorized', request.url));
+  }
+   if (
+    pathname.startsWith('/dashboard/student') &&
+    role !== 'CUSTOMER'
+  ) {
+    return NextResponse.redirect(new URL('/unauthorized', request.url));
+  }
+
   return NextResponse.next();
 }
 
