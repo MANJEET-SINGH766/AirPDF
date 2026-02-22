@@ -3,6 +3,8 @@ import { auth } from '@/lib/auth';
 
 const page = async() => {
   const session=await auth();
+  const id=session.user.id;
+  console.log(" this is the id man id",id);
   if(!session.user){
     redirect('/login');
 
@@ -11,10 +13,12 @@ const page = async() => {
     redirect('/select');
   }
   if(session.user.role==="SHOPKEEPER"){
-    redirect('/dashboard/shopkeeper')
+    redirect(`/dashboard/shopkeeper/${id}`)
   }
-  
-    redirect('/dashboard/student')
+  if(session.user.role==="CUSTOMER"){
+    redirect(`/dashboard/student/${id}`)
+  }
+    //redirect('/dashboard/student')
   
 }
 

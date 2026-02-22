@@ -68,10 +68,12 @@ export default function Navbar() {
 
           {/* Auth Buttons */}
           <div className="flex items-center gap-3">
-            
-                  <Button onClick={()=>router.push('/select')} className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700">
+            {session? (<Button onClick={()=>router.push('/login')} className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700">
+                    login
+                  </Button>):(<Button onClick={()=>router.push('/select')} className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700">
                     Get Started
-                  </Button>
+                  </Button>)}
+                  
                
           </div>
         </div>
