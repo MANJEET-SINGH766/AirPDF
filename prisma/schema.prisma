@@ -48,7 +48,7 @@ model User {
   // Relations
   accounts Account[]
   sessions Session[]
-  shop     Shop?
+  shop     Shop?    @relation("ShopOwner")
   orders   Order[]   @relation("CustomerOrders")
 
   @@map("users")
@@ -100,9 +100,11 @@ model VerificationToken {
 // ===================
 
 model Shop {
-  id        String   @id @default(uuid())
+  // Make `Shop.id` the same value as the owning `User.id` (one-to-one)
+  // This enforces that a user can have at most one shop and that
+  // the shop's primary key equals the owner's user id.
+  id        String   @id @map("owner_id")
   name      String
-  ownerId   String   @unique @map("owner_id")
   qrCodeUrl String?  @map("qr_code_url")
   address   String?
   phone     String?
@@ -110,11 +112,9 @@ model Shop {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  // Relations
-  owner  User    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  // Relations (one-to-one: Shop.id <-> User.id)
+  owner  User    @relation("ShopOwner", fields: [id], references: [id], onDelete: Cascade)
   orders Order[]
-
-  @@index([ownerId])
   @@map("shops")
 }
 
@@ -128,7 +128,7 @@ model Order {
   // Customer relation
   customerId String @map("customer_id")
   customer   User   @relation("CustomerOrders", fields: [customerId], references: [id], onDelete: Cascade)
-
+  
   // Cloudinary file info
   filePublicId  String  @map("file_public_id")
   fileUrl       String  @map("file_url")

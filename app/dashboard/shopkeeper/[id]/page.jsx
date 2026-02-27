@@ -1,11 +1,14 @@
-
+"use server"
 import React from 'react'
+import { getorders } from '../../../../actions/shopkeeper'
+import Shopinfo from './_components/shopinfo'
 
-const page = () => {
+
+const page = async() => {
+  const orders=await getorders();
   return (
     <div>
-      shopkeeper
-      
+       <Shopinfo orders={orders}/>
     </div>
   )
 }

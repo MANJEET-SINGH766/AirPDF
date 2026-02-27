@@ -13,7 +13,7 @@ import useSmoothScroll from '@/hooks/useSmoothScroll';
 import { useRouter } from 'next/navigation';
 
 export default function Navbar() {
-  const { data: session } = useSession();
+  const {data:session} = useSession();
   const scrollTo = useSmoothScroll();
   const router = useRouter();
   

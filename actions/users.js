@@ -28,3 +28,4 @@ export const getUser =async() => {
     throw new Error(error.message || "Failed to fetch user");
   }
 };
+
