@@ -130,3 +130,12 @@
     scroll-margin-top: 5rem;
   }
 }
+
+@keyframes underline-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
