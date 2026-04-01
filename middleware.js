@@ -22,8 +22,8 @@ export async function middleware(request) {
     request.cookies.has('__Secure-authjs.session-token');
 
   // Public routes
-  const publicPaths = ['/', '/login', '/register', '/unauthorized'];
-  if (publicPaths.includes(pathname) || pathname.startsWith('/api')) {
+  const publicPaths = ['/', '/login', '/register', '/unauthorized', '/select'];
+  if (publicPaths.includes(pathname) || pathname.startsWith('/api') || pathname.startsWith('/shop')) {
     return NextResponse.next();
   }
 

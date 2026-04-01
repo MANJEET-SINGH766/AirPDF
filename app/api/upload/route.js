@@ -21,13 +21,13 @@ const ALLOWED_TYPES = ['application/pdf'];
 export async function POST(req) {
   try {
     // Check authentication
-    // const session = await auth();
-    // if (!session?.user?.id) {
-    //   return NextResponse.json(
-    //     { error: 'Unauthorized. Please log in.' },
-    //     { status: 401 }
-    //   );
-    // }
+    const session = await auth();
+    if (!session?.user?.id) {
+      return NextResponse.json(
+        { error: 'Unauthorized. Please log in.' },
+        { status: 401 }
+      );
+    }
 
     // Parse form data
     const formData = await req.formData();
