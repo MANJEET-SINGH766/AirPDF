@@ -3,11 +3,7 @@
 import { auth } from "../lib/auth";
 import prisma from "../lib/prisma";
 
-/**
- * Get all orders for the currently authenticated user.
- * Includes related shop data for displaying shop names.
- * Returns orders sorted by newest first.
- */
+
 export const getUserOrders = async () => {
     try {
         const session = await auth();
