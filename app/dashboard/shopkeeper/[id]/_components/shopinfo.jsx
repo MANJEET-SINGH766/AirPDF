@@ -9,16 +9,16 @@ import {
 } from "lucide-react";
 
 const STATUS_CONFIG = {
-  PENDING:   { label: "Pending",   color: "text-amber-600",  bg: "bg-amber-50 dark:bg-amber-950/30",   border: "border-amber-200 dark:border-amber-800",   icon: Clock },
-  PRINTING:  { label: "Printing",  color: "text-blue-600",   bg: "bg-blue-50 dark:bg-blue-950/30",     border: "border-blue-200 dark:border-blue-800",     icon: Printer },
-  COMPLETED: { label: "Completed", color: "text-green-600",  bg: "bg-green-50 dark:bg-green-950/30",   border: "border-green-200 dark:border-green-800",   icon: CheckCircle2 },
-  CANCELLED: { label: "Cancelled", color: "text-red-500",    bg: "bg-red-50 dark:bg-red-950/30",       border: "border-red-200 dark:border-red-800",       icon: XCircle },
+  PENDING: { label: "Pending", color: "text-amber-600", bg: "bg-amber-50 dark:bg-amber-950/30", border: "border-amber-200 dark:border-amber-800", icon: Clock },
+  PRINTING: { label: "Printing", color: "text-blue-600", bg: "bg-blue-50 dark:bg-blue-950/30", border: "border-blue-200 dark:border-blue-800", icon: Printer },
+  COMPLETED: { label: "Completed", color: "text-green-600", bg: "bg-green-50 dark:bg-green-950/30", border: "border-green-200 dark:border-green-800", icon: CheckCircle2 },
+  CANCELLED: { label: "Cancelled", color: "text-red-500", bg: "bg-red-50 dark:bg-red-950/30", border: "border-red-200 dark:border-red-800", icon: XCircle },
 };
 
 // Next status transitions for each state
 const NEXT_STATUS = {
-  PENDING:   "PRINTING",
-  PRINTING:  "COMPLETED",
+  PENDING: "PRINTING",
+  PRINTING: "COMPLETED",
   COMPLETED: null,
   CANCELLED: null,
 };
@@ -42,9 +42,7 @@ function OrderCard({ order }) {
       }
     });
   };
-useEffect(()=>{
   
-},[])
   return (
     <div className="rounded-2xl bg-background/80 backdrop-blur-sm border border-border overflow-hidden hover:border-violet-300 dark:hover:border-violet-700 transition-colors">
       {/* Card Header */}
@@ -198,3 +196,4 @@ export default function Shopinfo({ orders }) {
     </div>
   );
 }
+  

@@ -1,5 +1,6 @@
 "use server";
 
+import { NextResponse } from "next/server";
 import { auth } from "../lib/auth";
 import prisma from "../lib/prisma";
 import QRCode from "qrcode";
@@ -13,7 +14,10 @@ export const getorders = async () => {
         if (!session?.user?.id) throw new Error("Unauthorized");
 
         const orders = await prisma.order.findMany({
-            where: { shopId: session.user.id },
+            where: { 
+                shopId: session.user.id ,
+                status: { in: ["PENDING", "PRINTING"] }
+            },
             include: {
                 customer: {
                     select: { name: true, email: true, image: true },
@@ -21,7 +25,10 @@ export const getorders = async () => {
             },
             orderBy: { createdAt: "desc" },
         });
-
+    //     const finalorders = orders.filter((item, index) => {
+    //         return item.status != "COMPLETED"
+    //     })
+    //    console.log("these are the final orders")
         return orders;
     } catch (error) {
         console.error(error);
@@ -128,5 +135,22 @@ export const findshopbyid=async(id)=>{
         return shop
     } catch (error) {
         console.error(error.message)
+    }
+}
+export const deleteorder=async(orderId)=>{
+    try {
+        const order=await prisma.order.findUnique({
+            where:{id:orderId}
+        })
+        await prisma.order.deleteorder({
+            where:{id:orderId}
+        })
+        
+        if(!order){
+            throw new Error("Order not found")
+        }
+return NextResponse.json({message:"Order deleted successfully"})
+    } catch (error) {
+        
     }
 }
