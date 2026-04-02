@@ -111,7 +111,7 @@ const ShopkeeperDashboard = async () => {
                 </span>
               )}
             </div>
-            <Shopinfo orders={orders} />
+            <Shopinfo orders={orders} shopId={shop?.id} />
           </div>
         </div>
       </div>

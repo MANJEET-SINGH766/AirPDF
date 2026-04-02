@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { updateOrderStatus } from "../../../../../actions/shopkeeper";
+import { supabase } from "../../../../../lib/supabase-client";
 import {
   FileText, Clock, Printer, CheckCircle2,
   XCircle, User, Hash, Palette, BookOpen,
@@ -150,7 +151,69 @@ function OrderCard({ order }) {
   );
 }
 
-export default function Shopinfo({ orders }) {
+export default function Shopinfo({ orders: initialOrders, shopId }) {
+  // Convert prop to state so we can update it when Realtime pushes new orders
+  const [orders, setOrders] = useState(initialOrders);
+
+  // ── Supabase Realtime Subscription ─────────────────────────────────────
+  useEffect(() => {
+    // DEBUG: check if shopId is available
+    console.log("[Realtime] shopId:", shopId);
+    console.log("[Realtime] Supabase URL:", process.env.NEXT_PUBLIC_SUPABASE_URL);
+    console.log("[Realtime] Supabase Key exists:", !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+
+    if (!shopId) {
+      console.log("[Realtime] No shopId, skipping subscription");
+      return;
+    }
+
+    console.log("[Realtime] Setting up channel for shop:", shopId);
+
+    const channel = supabase
+      .channel(`shop-orders-${shopId}`)
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'orders',
+          filter: `shop_id=eq.${shopId}`,
+        },
+        (payload) => {
+          console.log("[Realtime] 🔔 NEW ORDER RECEIVED:", payload.new);
+          // Map Postgres snake_case → Prisma camelCase
+          const row = payload.new;
+          const mappedOrder = {
+            id: row.id,
+            shopId: row.shop_id,
+            customerId: row.customer_id,
+            filePublicId: row.file_public_id,
+            fileUrl: row.file_url,
+            fileName: row.file_name,
+            fileSizeBytes: row.file_size_bytes,
+            pageCount: row.page_count,
+            copies: row.copies,
+            colorMode: row.color_mode,
+            pageRange: row.page_range,
+            doubleSided: row.double_sided,
+            status: row.status,
+            createdAt: row.created_at,
+            updatedAt: row.updated_at,
+            customer: null, // Realtime doesn't include relations
+          };
+          setOrders((prev) => [mappedOrder, ...prev]);
+        }
+      )
+      .subscribe((status) => {
+        console.log("[Realtime] Subscription status:", status);
+      });
+
+    return () => {
+      console.log("[Realtime] Cleaning up channel");
+      supabase.removeChannel(channel);
+    };
+  }, [shopId]);
+
   if (!orders || orders.length === 0) {
     return (
       <div className="rounded-2xl bg-background/80 backdrop-blur-sm border border-border p-12 flex flex-col items-center justify-center gap-4 text-center">
