@@ -6,7 +6,8 @@ import { supabase } from "../../../../../lib/supabase-client";
 import {
   FileText, Clock, Printer, CheckCircle2,
   XCircle, User, Hash, Palette, BookOpen,
-  RotateCcw, ChevronRight, ExternalLink, Package
+  RotateCcw, ChevronRight, ExternalLink, Package,
+  ChevronLeft
 } from "lucide-react";
 
 const STATUS_CONFIG = {
@@ -43,7 +44,7 @@ function OrderCard({ order }) {
       }
     });
   };
-  
+
   return (
     <div className="rounded-2xl bg-background/80 backdrop-blur-sm border border-border overflow-hidden hover:border-violet-300 dark:hover:border-violet-700 transition-colors">
       {/* Card Header */}
@@ -154,7 +155,8 @@ function OrderCard({ order }) {
 export default function Shopinfo({ orders: initialOrders, shopId }) {
   // Convert prop to state so we can update it when Realtime pushes new orders
   const [orders, setOrders] = useState(initialOrders);
-
+  const [page, setpage] = useState(0);
+  const items = 5;
   // ── Supabase Realtime Subscription ─────────────────────────────────────
   useEffect(() => {
     // DEBUG: check if shopId is available
@@ -252,11 +254,28 @@ export default function Shopinfo({ orders: initialOrders, shopId }) {
 
       {/* Order Cards */}
       <div className="flex flex-col gap-3">
-        {orders.map((order) => (
+        {orders.slice(page * items, items * (page + 1)).map((order) => (
           <OrderCard key={order.id} order={order} />
         ))}
+      </div>
+      <div className="flex items-center justify-between">
+        <button
+          onClick={() => setpage(page - 1)}
+          disabled={page === 0}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-background hover:bg-muted text-xs font-medium transition-colors"
+        >
+          <ChevronLeft className="w-3.5 h-3.5" />
+          Previous
+        </button>
+        <button
+          onClick={() => setpage(page + 1)}
+          disabled={page * items + items >= orders.length}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-background hover:bg-muted text-xs font-medium transition-colors"
+        >
+          Next
+          <ChevronRight className="w-3.5 h-3.5" />
+        </button>
       </div>
     </div>
   );
 }
-  
