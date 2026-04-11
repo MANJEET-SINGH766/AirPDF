@@ -10,9 +10,14 @@ import { getToken } from "next-auth/jwt";
 
 export async function middleware(request) {
   const { pathname } = request.nextUrl;
+  const isSecure = request.url.startsWith('https');
   const token = await getToken({
     req: request,
     secret: process.env.AUTH_SECRET,
+    secureCookie: isSecure,
+    cookieName: isSecure
+      ? '__Secure-authjs.session-token'
+      : 'authjs.session-token',
   });
 
   const role = token?.role;
