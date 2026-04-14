@@ -5,8 +5,9 @@ import React from 'react'
 const notfound = () => {
   return (
     <div className='flex items-center justify-center min-h-screen'>
-    <p> hanji ki haal notfound bhai home page pe jaa</p>
-    <Link href="/"> <Button>linkReturn to home</Button></Link>
+    <p> 404 page not found </p>
+   <br />
+    <Link href="/"> <Button>Return to home</Button></Link>
    
     </div>
   )
