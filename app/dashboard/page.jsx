@@ -4,7 +4,6 @@ import { auth } from '@/lib/auth';
 const page = async() => {
   const session=await auth();
   const id=session.user.id;
-  console.log(" this is the id man id",id);
   if(!session.user){
     redirect('/login');
 

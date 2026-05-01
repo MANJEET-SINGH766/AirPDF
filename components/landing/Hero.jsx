@@ -95,7 +95,7 @@ export default function Hero() {
         </div>
 
         {/* Trust Indicators */}
-        <div className="mt-16 flex flex-col items-center gap-4">
+        {/* <div className="mt-16 flex flex-col items-center gap-4">
           <p className="text-sm text-muted-foreground">Trusted by students at</p>
           <div className="flex flex-wrap items-center justify-center gap-8 opacity-60">
             <span className="text-lg font-semibold">IIT Delhi</span>
@@ -103,7 +103,7 @@ export default function Hero() {
             <span className="text-lg font-semibold">NIT Trichy</span>
             <span className="text-lg font-semibold">VIT Vellore</span>
           </div>
-        </div>
+        </div> */}
       </div>
 
       {/* Bottom Fade */}

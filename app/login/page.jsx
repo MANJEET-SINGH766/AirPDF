@@ -57,7 +57,7 @@ function LoginContent() {
             </Link>
             <h1 className="text-3xl font-bold">
               <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
-                PrintBridge
+                AirPDF
               </span>
             </h1>
             <p className="mt-2 text-muted-foreground">Sign in to continue</p>

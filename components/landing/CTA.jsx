@@ -57,7 +57,7 @@ export default function CTA() {
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="h-14 px-8 text-lg border-2 border-white/30 text-white hover:bg-white/10 hover:text-white"
+                  className="h-14 px-8 text-lg border-2 border-white/30 text-violet-600 hover:bg-white/10 hover:text-white"
                 >
                   Register Your Shop
                 </Button>

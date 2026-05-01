@@ -20,7 +20,7 @@ export default function ShopkeeperNavbar({ shop, user }) {
                 </svg>
               </div>
               <span className="text-lg font-bold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent hidden sm:inline">
-                PrintBridge
+                AirPDF
               </span>
             </Link>
 

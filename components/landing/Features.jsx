@@ -23,7 +23,7 @@ export default function Features() {
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            PrintBridge makes document printing effortless for students and profitable for shop owners.
+            AirPDF makes document printing effortless for students and profitable for shop owners.
           </p>
         </div>
 

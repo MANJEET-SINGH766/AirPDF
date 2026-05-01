@@ -159,17 +159,9 @@ export default function Shopinfo({ orders: initialOrders, shopId }) {
   const items = 5;
   // ── Supabase Realtime Subscription ─────────────────────────────────────
   useEffect(() => {
-    // DEBUG: check if shopId is available
-    console.log("[Realtime] shopId:", shopId);
-    console.log("[Realtime] Supabase URL:", process.env.NEXT_PUBLIC_SUPABASE_URL);
-    console.log("[Realtime] Supabase Key exists:", !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
-
     if (!shopId) {
-      console.log("[Realtime] No shopId, skipping subscription");
       return;
     }
-
-    console.log("[Realtime] Setting up channel for shop:", shopId);
 
     const channel = supabase
       .channel(`shop-orders-${shopId}`)
@@ -182,7 +174,6 @@ export default function Shopinfo({ orders: initialOrders, shopId }) {
           filter: `shop_id=eq.${shopId}`,
         },
         (payload) => {
-          console.log("[Realtime] 🔔 NEW ORDER RECEIVED:", payload.new);
           // Map Postgres snake_case → Prisma camelCase
           const row = payload.new;
           const mappedOrder = {
@@ -206,12 +197,9 @@ export default function Shopinfo({ orders: initialOrders, shopId }) {
           setOrders((prev) => [mappedOrder, ...prev]);
         }
       )
-      .subscribe((status) => {
-        console.log("[Realtime] Subscription status:", status);
-      });
+      .subscribe();
 
     return () => {
-      console.log("[Realtime] Cleaning up channel");
       supabase.removeChannel(channel);
     };
   }, [shopId]);

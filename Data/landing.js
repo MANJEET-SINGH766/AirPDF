@@ -44,7 +44,7 @@ export const features = [
   {
     icon: <Building2 className="w-6 h-6" />,
     title: 'Multi-Shop Support',
-    description: 'Find and use any PrintBridge-enabled shop near you. One account works everywhere.',
+    description: 'Find and use any AirPDF-enabled shop near you. One account works everywhere.',
   },
 ];
 
@@ -102,7 +102,7 @@ export const steps = [
   {
     number: '01',
     title: 'Scan QR Code',
-    description: 'Visit any PrintBridge-enabled shop and scan their unique QR code with your phone camera.',
+    description: 'Visit any AirPDF-enabled shop and scan their unique QR code with your phone camera.',
     icon: <QrCode className="w-8 h-8" />,
   },
   {

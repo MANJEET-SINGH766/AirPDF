@@ -1,4 +1,4 @@
-// PrintBridge Database Schema
+// AirPDF Database Schema
 // Using Prisma with Supabase PostgreSQL
 
 generator client {

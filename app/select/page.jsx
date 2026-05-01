@@ -38,7 +38,7 @@ export default function SelectRolePage() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
           </span>
-          Join PrintBridge today
+          Join AirPDF today
         </div>
 
         {/* Heading */}
@@ -46,7 +46,7 @@ export default function SelectRolePage() {
           <span className="block text-foreground">How will you use</span>
           <span className="block mt-2">
             <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
-              PrintBridge?
+              AirPDF?
             </span>
           </span>
         </h1>

@@ -7,7 +7,6 @@ export const getUser =async() => {
   try {
     const session = await auth();
     
-    console.log("this is the id fetched from auth",session?.user?.id)
     if (!session?.user?.id) {
       throw new Error("Unauthorized");
     }

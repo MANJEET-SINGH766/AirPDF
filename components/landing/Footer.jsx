@@ -35,7 +35,7 @@ export default function Footer() {
                   />
                 </svg>
               </div>
-              <span className="text-xl font-bold">PrintBridge</span>
+              <span className="text-xl font-bold">AirPDF</span>
             </Link>
             <p className="text-muted-foreground text-sm mb-4">
               The modern way to print documents at college stationary shops. 
@@ -130,7 +130,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} PrintBridge. All rights reserved.
+            © {new Date().getFullYear()} AirPDF. All rights reserved.
           </p>
           <p className="text-sm text-muted-foreground">
             Made with ❤️ for students everywhere

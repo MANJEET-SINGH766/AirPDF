@@ -19,7 +19,7 @@ const shareTech = Share_Tech({
 });
 
 export const metadata = {
-  title: "PrintBridge - QR-Based Document Printing",
+  title: "AirPDF - QR-Based Document Printing",
   description: "Upload and print documents at nearby shops using QR codes",
 };
 

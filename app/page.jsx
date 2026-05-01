@@ -1,7 +1,7 @@
 /**
  * Root Page
  * 
- * Main landing page for PrintBridge.
+ * Main landing page for AirPDF.
  */
 
 import { Navbar, Hero, Features, HowItWorks, CTA, Footer } from '@/components/landing';
